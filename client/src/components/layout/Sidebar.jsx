@@ -1,17 +1,34 @@
+import { useState } from "react";
 import UserSearch from "../users/UserSearch";
 import ConversationList from "../chat/ConversationList";
+import CreateGroupModal from "../groups/CreateGroupModal";
+import Avatar from "../common/Avatar";
 import { useAuth } from "../../hooks/useAuth";
 
 export default function Sidebar() {
-  const { logout } = useAuth();
+  const { user, logout } = useAuth();
+  const [showGroupModal, setShowGroupModal] = useState(false);
+
   return (
-    <div style={{ width: "300px", borderRight: "1px solid #ccc", display: "flex", flexDirection: "column", background: "white" }}>
-      <div style={{ padding: "15px", borderBottom: "1px solid #ccc", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <h3>Chats</h3>
-        <button onClick={logout} style={{ padding: "5px" }}>Logout</button>
+    <div className="sidebar">
+      <div className="sidebar-header">
+        <div className="profile-info">
+          <Avatar name={user?.name} size={35} />
+          <div>
+            <div className="profile-name">{user?.name}</div>
+            <div className="profile-email">{user?.email}</div>
+          </div>
+        </div>
+        <div className="header-actions">
+          <button onClick={() => setShowGroupModal(true)} className="group-btn">+ Group</button>
+          <button onClick={logout} className="logout-btn">Log out</button>
+        </div>
       </div>
+
       <UserSearch />
       <ConversationList />
+
+      {showGroupModal && <CreateGroupModal onClose={() => setShowGroupModal(false)} />}
     </div>
   );
 }
