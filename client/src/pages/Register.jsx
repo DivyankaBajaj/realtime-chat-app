@@ -18,15 +18,28 @@ export default function Register() {
   };
 
   return (
-    <div style={{ padding: "20px", background: "white", borderRadius: "8px", width: "300px", margin: "auto" }}>
-      <h2>Register</h2>
-      <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-        <input type="text" placeholder="Name" value={name} onChange={e => setName(e.target.value)} required />
-        <input type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />
-        <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required />
-        <button type="submit">Register</button>
-      </form>
-      <p>Have an account? <Link to="/login">Login</Link></p>
+    <div className="auth-container">
+      <div className="auth-card">
+        <h2>ChatApp</h2>
+        <p>Create a new account</p>
+        
+        <form onSubmit={submit} className="auth-form">
+          <label>Name</label>
+          <input type="text" value={name} onChange={(e) => setName(e.target.value)} required />
+          
+          <label>Email</label>
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          
+          <label>Password</label>
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          
+          <button type="submit" className="auth-btn">Register</button>
+        </form>
+
+        <div className="auth-footer">
+          Already have an account? <Link to="/login">Login</Link>
+        </div>
+      </div>
     </div>
   );
 }

@@ -13,7 +13,7 @@ export default function Sidebar() {
     <div className="sidebar">
       <div className="sidebar-header">
         <div className="profile-info">
-          <Avatar name={user?.name} size={35} />
+          <Avatar name={user?.name} size={40} />
           <div>
             <div className="profile-name">{user?.name}</div>
             <div className="profile-email">{user?.email}</div>

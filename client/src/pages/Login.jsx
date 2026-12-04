@@ -17,14 +17,25 @@ export default function Login() {
   };
 
   return (
-    <div style={{ padding: "20px", background: "white", borderRadius: "8px", width: "300px", margin: "auto" }}>
-      <h2>Login</h2>
-      <form onSubmit={submit} style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
-        <input type="email" placeholder="Email" value={email} onChange={e => setEmail(e.target.value)} required />
-        <input type="password" placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} required />
-        <button type="submit">Login</button>
-      </form>
-      <p>No account? <Link to="/register">Register</Link></p>
+    <div className="auth-container">
+      <div className="auth-card">
+        <h2>ChatApp</h2>
+        <p>Log in to your account</p>
+        
+        <form onSubmit={submit} className="auth-form">
+          <label>Email</label>
+          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          
+          <label>Password</label>
+          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          
+          <button type="submit" className="auth-btn">Log In</button>
+        </form>
+
+        <div className="auth-footer">
+          No account yet? <Link to="/register">Register</Link>
+        </div>
+      </div>
     </div>
   );
 }

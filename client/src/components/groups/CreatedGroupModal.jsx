@@ -1,6 +1,5 @@
 import { useState, useEffect } from "react";
 import { useChat } from "../../hooks/useChat";
-import { useAuth } from "../../hooks/useAuth";
 import * as userApi from "../../api/userApi";
 import * as convApi from "../../api/conversationApi";
 
@@ -10,9 +9,7 @@ export default function CreateGroupModal({ onClose }) {
   const [users, setUsers] = useState([]);
   const [selectedMembers, setSelectedMembers] = useState([]);
   const { setConversations, setSelected } = useChat();
-  const { user } = useAuth();
 
-  // Fetch users when searching
   useEffect(() => {
     if (search.length > 0) {
       userApi.searchUsers(search).then((res) => setUsers(res.data));
