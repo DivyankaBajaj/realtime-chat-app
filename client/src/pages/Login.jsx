@@ -19,15 +19,19 @@ export default function Login() {
   return (
     <div className="auth-container">
       <div className="auth-card">
-        <h2>ChatApp</h2>
-        <p>Log in to your account</p>
+        <h2 className="auth-title">ChatApp</h2>
+        <p className="auth-subtitle">Log in to your account</p>
         
         <form onSubmit={submit} className="auth-form">
-          <label>Email</label>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          <div className="input-group">
+            <label>Email</label>
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+          </div>
           
-          <label>Password</label>
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          <div className="input-group">
+            <label>Password</label>
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          </div>
           
           <button type="submit" className="auth-btn">Log In</button>
         </form>
