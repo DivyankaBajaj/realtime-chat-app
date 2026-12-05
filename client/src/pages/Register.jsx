@@ -14,7 +14,14 @@ export default function Register() {
     try {
       await register({ name, email, password });
       navigate("/");
-    } catch (err) { alert("Registration failed"); }
+    } catch (err) {
+      // This will log the full error in the console (Press F12 to see it)
+      console.error("Registration Error:", err);
+      
+      // This will show the specific error message from the backend in the alert popup
+      const errorMessage = err.response?.data?.message || err.message || "Registration failed";
+      alert(errorMessage);
+    }
   };
 
   return (
@@ -26,17 +33,32 @@ export default function Register() {
         <form onSubmit={submit} className="auth-form">
           <div className="input-group">
             <label>Name</label>
-            <input type="text" value={name} onChange={(e) => setName(e.target.value)} required />
+            <input 
+              type="text" 
+              value={name} 
+              onChange={(e) => setName(e.target.value)} 
+              required 
+            />
           </div>
           
           <div className="input-group">
             <label>Email</label>
-            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <input 
+              type="email" 
+              value={email} 
+              onChange={(e) => setEmail(e.target.value)} 
+              required 
+            />
           </div>
           
           <div className="input-group">
             <label>Password</label>
-            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <input 
+              type="password" 
+              value={password} 
+              onChange={(e) => setPassword(e.target.value)} 
+              required 
+            />
           </div>
           
           <button type="submit" className="auth-btn">Register</button>
