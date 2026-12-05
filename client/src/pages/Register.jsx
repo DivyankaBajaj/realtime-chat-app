@@ -1,4 +1,23 @@
-// ... inside the return statement of Register.jsx
+import { useState } from "react";
+import { useAuth } from "../hooks/useAuth";
+import { useNavigate, Link } from "react-router-dom";
+
+export default function Register() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const { register } = useAuth();
+  const navigate = useNavigate();
+
+  const submit = async (e) => {
+    e.preventDefault();
+    try {
+      await register({ name, email, password });
+      navigate("/");
+    } catch (err) { alert("Registration failed"); }
+  };
+
+  return (
     <div className="auth-container">
       <div className="auth-card">
         <h2 className="auth-title">ChatApp</h2>
@@ -28,4 +47,5 @@
         </div>
       </div>
     </div>
-// ...
+  );
+}
