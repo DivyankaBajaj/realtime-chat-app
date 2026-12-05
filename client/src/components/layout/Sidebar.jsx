@@ -1,7 +1,7 @@
 import { useState } from "react";
 import UserSearch from "../users/UserSearch";
 import ConversationList from "../chat/ConversationList";
-import CreateGroupModal from "../groups/CreateGroupModal";
+import CreateGroupModal from "../modals/CreateGroupModal";
 import Avatar from "../common/Avatar";
 import { useAuth } from "../../hooks/useAuth";
 
